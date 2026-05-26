@@ -1,0 +1,276 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'Arial', sans-serif;
+    background-color: #faf8ef;
+    color: #776e65;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 游戏容器 */
+.game-container {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+/* 游戏标题 */
+h1 {
+    font-size: 50px;
+    font-weight: bold;
+    color: #776e65;
+    margin-bottom: 20px;
+}
+
+/* 游戏信息区域 */
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* 分数容器 */
+.score-container {
+    display: flex;
+    gap: 15px;
+}
+
+/* 分数显示 */
+.score, .best {
+    background-color: #bbada0;
+    padding: 15px 20px;
+    border-radius: 5px;
+    min-width: 80px;
+}
+
+.score-title {
+    color: #eee4da;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* 游戏按钮 */
+.game-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* 按钮样式 */
+.btn-primary, .btn-secondary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #8f7a66;
+    color: #f9f6f2;
+}
+
+.btn-primary:hover {
+    background-color: #9f8a76;
+}
+
+.btn-secondary {
+    background-color: #bbada0;
+    color: #f9f6f2;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #cbc0b0;
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 游戏网格容器 */
+.game-grid-container {
+    background-color: #bbada0;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* 游戏网格 */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 15px;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 470px;
+    margin: 0 auto;
+}
+
+/* 游戏格子 */
+.grid-cell {
+    background-color: rgba(238, 228, 218, 0.35);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    transition: all 0.2s ease;
+}
+
+/* 方块样式 - 不同数字的颜色 */
+.tile-2 {
+    background-color: #eee4da;
+    color: #776e65;
+}
+
+.tile-4 {
+    background-color: #ede0c8;
+    color: #776e65;
+}
+
+.tile-8 {
+    background-color: #f2b179;
+    color: #f9f6f2;
+}
+
+.tile-16 {
+    background-color: #f59563;
+    color: #f9f6f2;
+}
+
+.tile-32 {
+    background-color: #f67c5f;
+    color: #f9f6f2;
+}
+
+.tile-64 {
+    background-color: #f65e3b;
+    color: #f9f6f2;
+}
+
+.tile-128 {
+    background-color: #edcf72;
+    color: #f9f6f2;
+    box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.2381);
+}
+
+.tile-256 {
+    background-color: #edcc61;
+    color: #f9f6f2;
+    box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.3174);
+}
+
+.tile-512 {
+    background-color: #edc850;
+    color: #f9f6f2;
+    box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.3968);
+}
+
+.tile-1024 {
+    background-color: #edc53f;
+    color: #f9f6f2;
+    box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.4762);
+    font-size: clamp(1.2rem, 4vw, 2rem);
+}
+
+.tile-2048 {
+    background-color: #edc22e;
+    color: #f9f6f2;
+    box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.5556);
+    font-size: clamp(1.2rem, 4vw, 2rem);
+}
+
+/* 游戏说明 */
+.game-instructions {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* 模态框样式 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: #776e65;
+}
+
+.modal-content p {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.modal-buttons {
+    margin-top: 20px;
+}
+
+/* 响应式设计 */
+@media (max-width: 500px) {
+    h1 {
+        font-size: 40px;
+    }
+    
+    .game-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .score-container {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .game-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .game-grid {
+        gap: 10px;
+    }
+}
